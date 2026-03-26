@@ -1,0 +1,139 @@
+agentic-rag-project/
+├── .env                           # Environment configuration
+├── .gitignore                     # Git ignore file
+├── pyproject.toml                 # Python dependencies
+├── README.md                      # Project documentation
+│
+├── ingestion/                     # Document ingestion pipeline
+│   ├── __init__.py
+│   ├── ingest.py                 # Main ingestion script
+│   ├── chunker.py                # HybridChunker and SimpleChunker
+│   └── embedder.py               # Embedding generation
+│
+├── agent/                         # Pydantic AI agent
+│   ├── __init__.py
+│   ├── agent.py                  # Main agent with 8 tools
+│   ├── tools.py                  # Tool implementations
+│   ├── models.py                 # Pydantic models
+│   ├── prompts.py                # System prompts
+│   ├── providers.py              # LLM/embedding providers
+│   ├── db_utils.py               # Postgres utilities
+│   ├── graph_utils.py            # Graphiti/Neo4j utilities
+│   └── api.py                    # FastAPI endpoints
+│
+├── tests/                         # Tests
+│   ├── __init__.py
+│   ├── test_agent.py
+│   ├── test_ingestion.py
+│   ├── test_search.py
+│   └── conftest.py               # Pytest fixtures
+│
+├── scripts/                       # Utility scripts
+│   ├── setup_postgres.py         # Initialize Postgres
+│   ├── setup_neo4j.py            # Initialize Neo4j
+│   ├── ingest_documents.py       # Ingest document directory
+│   ├── test_connections.py       # Test all connections
+│   └── benchmark_search.py       # Benchmark search strategies
+│
+├── sql/                           # Database schemas
+│   ├── schema.sql                # Postgres schema
+│   └── neo4j_constraints.cypher  # Neo4j setup
+│
+├── documents/                     # Documents to ingest
+│   ├── pdfs/
+│   ├── docx/
+│   └── audio/
+│
+├── docker-compose.yml             # Docker services (Postgres, Neo4j)
+└── Dockerfile                     # Application container
+
+# Configuration Files
+
+.env:
+  - DATABASE_URL
+  - NEO4J_URI, NEO4J_PASSWORD
+  - LLM_API_KEY, LLM_CHOICE, LLM_BASE_URL
+  - EMBEDDING_API_KEY, EMBEDDING_MODEL
+  - CHUNK_SIZE, MAX_TOKENS
+
+pyproject.toml:
+  - pydantic-ai, docling, fastapi
+  - asyncpg, neo4j, graphiti-core
+  - openai, transformers
+
+# Key Implementation Files
+
+ingestion/ingest.py:
+  - DocumentConverter setup
+  - Multi-format document reading
+  - Audio transcription with Whisper
+
+ingestion/chunker.py:
+  - DoclingHybridChunker (recommended)
+  - SimpleChunker (fallback)
+  - Token-aware chunking
+
+agent/agent.py:
+  - Main Agent with AgentDependencies
+  - 8 registered tools:
+    1. vector_search
+    2. graph_search
+    3. hybrid_search
+    4. get_document
+    5. list_documents
+    6. get_entity_relationships
+    7. get_entity_timeline
+    8. (custom domain tools)
+
+agent/tools.py:
+  - Tool implementations
+  - Input/output models with Pydantic
+  - Database query logic
+
+agent/db_utils.py:
+  - AsyncPG connection pool
+  - Vector search functions
+  - Hybrid search functions
+  - Session/message management
+
+agent/graph_utils.py:
+  - GraphitiClient class
+  - Episode management
+  - Graph search
+  - Entity relationship queries
+
+agent/api.py:
+  - FastAPI application
+  - Streaming chat endpoint (SSE)
+  - Search endpoints
+  - Session management endpoints
+
+# Running the System
+
+1. Setup:
+   docker-compose up -d
+   python scripts/setup_postgres.py
+   python scripts/setup_neo4j.py
+   python scripts/test_connections.py
+
+2. Ingest documents:
+   python scripts/ingest_documents.py ./documents/
+
+3. Run API:
+   uvicorn agent.api:app --reload --host 0.0.0.0 --port 8000
+
+4. Test:
+   pytest tests/
+
+# API Endpoints
+
+POST /chat                   # Non-streaming chat
+POST /chat/stream            # Streaming chat (SSE)
+POST /search/vector          # Vector search
+POST /search/graph           # Graph search
+POST /search/hybrid          # Hybrid search
+GET  /documents              # List documents
+GET  /health                 # Health check
+POST /sessions               # Create session
+GET  /sessions/{id}          # Get session
+GET  /sessions/{id}/messages # Get messages
