@@ -210,6 +210,66 @@ A meta-skill that teaches you how to build skills:
 
 ---
 
+### `pptx`
+**Create, edit, read, and visually QA PowerPoint presentations.**
+
+Full lifecycle skill for working with `.pptx` files:
+
+- **Read**: Extract all text with `markitdown`, generate thumbnail grids for visual overview, inspect raw XML
+- **Edit**: Unpack → modify slides → repack using the structured editing workflow in `editing.md`
+- **Create from scratch**: Build decks programmatically with `pptxgenjs` (see `pptxgenjs.md`)
+- **Design guidance**: Built-in opinionated advice on colour palettes, layouts, typography, and spacing to avoid AI-generated-looking slides
+- **QA**: Content check via `markitdown`, visual QA via sub-agents inspecting rendered slide images — catches overflow, overlaps, low-contrast text, and leftover placeholders
+
+Triggers automatically when you mention "deck", "slides", "presentation", or any `.pptx` filename.
+
+**Use when:** Creating pitch decks, editing existing presentations, or extracting content from `.pptx` files.
+
+---
+
+### `ai-seo`
+**Optimise content to get cited by AI search engines (ChatGPT, Perplexity, Google AI Overviews).**
+
+Covers the full strategy for appearing in AI-generated answers:
+
+- **Audit**: Check your current AI visibility across ChatGPT, Perplexity, and Google AI Overviews; identify who is being cited instead of you
+- **Structure** (Pillar 1): Rewrite content into extractable blocks — definition blocks, step-by-step blocks, comparison tables, FAQ blocks — with 40-60 word answer passages
+- **Authority** (Pillar 2): Add statistics with sources (+37% citation boost), expert quotes (+30%), author attribution, and freshness signals — based on Princeton GEO research
+- **Presence** (Pillar 3): Build third-party citations via Wikipedia, Reddit, industry publications, and review sites (brands are 6.5x more likely to be cited via third-party sources)
+- **Schema markup**: FAQPage, HowTo, Article, Product schemas — content with proper schema shows 30-40% higher AI visibility
+- **Bot access**: Ensure GPTBot, PerplexityBot, ClaudeBot, and Google-Extended are not blocked in `robots.txt`
+- **Monitoring**: Tools (Otterly, Peec AI, ZipTie) and DIY monthly tracking
+
+Key insight: Traditional SEO gets you ranked. AI SEO gets you **cited**. A well-structured page on page 2 can be cited over a poorly-structured page 1 result.
+
+**Use when:** You want your content to appear in AI-generated answers, or a competitor is being cited and you're not.
+
+---
+
+### `find-skills`
+**Discover and install skills from the open agent skills ecosystem.**
+
+Helps you extend Claude Code when you need specialised capabilities:
+
+- Searches [skills.sh](https://skills.sh/) — the package registry for agent skills
+- Checks the leaderboard for popular, battle-tested skills before running a search
+- Verifies quality (install count, source reputation, GitHub stars) before recommending
+- Installs skills with `npx skills add <owner/repo@skill>` — globally or per-project
+
+Key commands:
+```bash
+npx skills find [query]   # Search for skills
+npx skills add <package>  # Install a skill
+npx skills check          # Check for updates
+npx skills update         # Update all skills
+```
+
+Covers categories: web development, testing, DevOps, documentation, code quality, design, and productivity.
+
+**Use when:** You ask "is there a skill for X?" or want to browse what's available in the ecosystem.
+
+---
+
 ## CLAUDE-template.md
 
 A starter template for `CLAUDE.md` — the file that tells Claude Code how your project works.
